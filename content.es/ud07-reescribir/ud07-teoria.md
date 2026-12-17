@@ -73,6 +73,42 @@ En cualquier momento, `git rebase --abort` deja todo como antes de empezar.
 > [!NOTE]
 > Durante un rebase, `HEAD` («ours») es la rama **sobre la que** reaplicas (`main`) y «theirs» es **tu** commit. Es al revés que en un merge, y confunde a todo el mundo al principio.
 
+{{< animacion titulo="Qué hace git rebase main" alto="220" >}}
+nodos:
+  - {id: a, x: 70, y: 110, t: "A", forma: circulo, c: 1}
+  - {id: b, x: 200, y: 55, t: "B", forma: circulo, c: 1}
+  - {id: c, x: 330, y: 55, t: "C", forma: circulo, c: 1}
+  - {id: x, x: 200, y: 165, t: "X", forma: circulo, c: 3}
+  - {id: y, x: 330, y: 165, t: "Y", forma: circulo, c: 3}
+  - {id: x2, x: 460, y: 55, t: "X'", forma: circulo, c: 3}
+  - {id: y2, x: 590, y: 55, t: "Y'", forma: circulo, c: 3}
+  - {id: main, x: 330, y: 14, t: "main", forma: etiqueta, c: 2}
+  - {id: rama, x: 330, y: 205, t: "mi-rama", forma: etiqueta, c: 3}
+flechas:
+  - {id: f1, de: b, a: a}
+  - {id: f2, de: c, a: b}
+  - {id: f3, de: x, a: a}
+  - {id: f4, de: y, a: x}
+  - {id: f5, de: x2, a: c}
+  - {id: f6, de: y2, a: x2}
+pasos:
+  - texto: "Saliste de `A` con `mi-rama` (X, Y). Mientras, `main` avanzó con B y C."
+    mostrar: [a, b, c, x, y, f1, f2, f3, f4, main, rama]
+  - texto: "`git rebase main` **vuelve a aplicar** tus cambios encima de C. X se copia como un commit nuevo, X' (otro hash)."
+    mostrar: [x2, f5]
+    resaltar: [x2]
+    viaje: [{de: x, a: x2, t: "X", c: 3}]
+  - texto: "Lo mismo con Y → Y'. La etiqueta `mi-rama` pasa al final."
+    mostrar: [y2, f6]
+    mover: {rama: [590, 100]}
+    resaltar: [y2]
+    viaje: [{de: y, a: y2, t: "Y", c: 3}]
+  - texto: "X e Y quedan sin rama (`git reflog` aún los encuentra). Tu historia es **una línea recta**, como si hubieras empezado después de C."
+    ocultar: [x, y, f3, f4]
+    resaltar: [x2, y2]
+  - texto: "Por eso **la regla de oro**: no hagas rebase de commits que ya compartiste, porque cambian sus hashes."
+{{< /animacion >}}
+
 ---
 
 ## 2. La regla de oro

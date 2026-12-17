@@ -138,6 +138,32 @@ flowchart LR
     antes --> despues
 ```
 
+{{< animacion titulo="Fusión rápida: Git solo mueve la etiqueta" alto="225" >}}
+nodos:
+  - {id: c1, x: 90, y: 120, t: "3c1d", forma: circulo, c: 1}
+  - {id: c2, x: 250, y: 120, t: "8a02", forma: circulo, c: 1}
+  - {id: c3, x: 410, y: 120, t: "c53d", forma: circulo, c: 3}
+  - {id: main, x: 250, y: 45, t: "main", forma: etiqueta, c: 2}
+  - {id: rama, x: 410, y: 180, t: "ruta-montgo", forma: etiqueta, c: 3}
+  - {id: head, x: 250, y: 14, t: "HEAD", forma: texto, w: 60, h: 20}
+flechas:
+  - {id: f1, de: c2, a: c1}
+  - {id: f2, de: c3, a: c2}
+pasos:
+  - texto: "Partimos de `main` con dos commits. Cada commit apunta a su padre (las flechas van hacia atrás)."
+    mostrar: [c1, c2, f1, main, head]
+  - texto: "Creamos `ruta-montgo` y hacemos un commit en ella. `main` no se ha movido."
+    mostrar: [c3, f2, rama]
+    mover: {head: [410, 210]}
+    resaltar: [c3, rama]
+  - texto: "`git switch main`: `HEAD` vuelve a `main`. Como `main` no ha avanzado, la historia sigue siendo una línea."
+    mover: {head: [250, 14]}
+    resaltar: [main]
+  - texto: "`git merge ruta-montgo`: Git solo **mueve la etiqueta** `main` hasta el último commit. No se crea ningún commit nuevo (*fast-forward*)."
+    mover: {main: [410, 45], head: [410, 14]}
+    resaltar: [main, c3]
+{{< /animacion >}}
+
 No se crea ningún commit nuevo. La historia sigue siendo una línea recta.
 
 > [!IMPORTANT]
@@ -180,6 +206,35 @@ Git abre el editor con el mensaje `Merge branch 'ruta-cavall-verd'`: puedes deja
 
 > [!NOTE]
 > Algunos equipos prefieren ver **siempre** el commit de fusión, para saber qué commits formaban parte de cada tarea. Para eso: `git merge --no-ff rama`. Otros prefieren una línea recta y usan *rebase* (unidad 7). Es una decisión del equipo.
+
+{{< animacion titulo="Fusión de tres vías" alto="220" >}}
+nodos:
+  - {id: p, x: 90, y: 110, t: "portada", forma: circulo, r: 30, c: 1}
+  - {id: e, x: 320, y: 55, t: "errata", forma: circulo, r: 30, c: 1}
+  - {id: v, x: 320, y: 170, t: "Cavall", forma: circulo, r: 30, c: 3}
+  - {id: m, x: 540, y: 110, t: "merge", forma: circulo, r: 30, c: 2}
+  - {id: main, x: 320, y: 12, t: "main", forma: etiqueta, c: 2}
+  - {id: rama, x: 450, y: 205, t: "ruta-cavall-verd", forma: etiqueta, c: 3}
+flechas:
+  - {id: f1, de: v, a: p}
+  - {id: f2, de: e, a: p}
+  - {id: f3, de: m, a: e}
+  - {id: f4, de: m, a: v}
+pasos:
+  - texto: "Desde `portada` creas `ruta-cavall-verd` y haces un commit en ella."
+    mostrar: [p, v, f1, rama, main]
+    mover: {main: [90, 55]}
+  - texto: "Mientras tanto, alguien corrige una errata en `main`. Ahora **las dos ramas han avanzado**: ya no basta con mover la etiqueta."
+    mostrar: [e, f2]
+    mover: {main: [320, 12]}
+    resaltar: [e]
+  - texto: "`git merge ruta-cavall-verd` compara **tres versiones**: el antepasado común (`portada`) y el final de cada rama."
+    resaltar: [p, e, v]
+  - texto: "Git junta los cambios en un **commit de fusión con dos padres**, y `main` avanza hasta él."
+    mostrar: [m, f3, f4]
+    mover: {main: [540, 55]}
+    resaltar: [m]
+{{< /animacion >}}
 
 ---
 

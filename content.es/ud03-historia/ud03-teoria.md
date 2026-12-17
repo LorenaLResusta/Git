@@ -215,6 +215,33 @@ flowchart LR
 > [!CAUTION]
 > **`git reset --hard` borra el trabajo sin confirmar sin preguntar.** Los commits abandonados todavía se pueden rescatar unos días con `git reflog` (unidad 7), pero los cambios que no estaban en ningún commit se pierden para siempre. Y como `--amend`, no uses `reset` sobre commits que ya has compartido: usa `revert`.
 
+{{< animacion titulo="revert frente a reset" alto="210" >}}
+nodos:
+  - {id: a, x: 90, y: 110, t: "A", forma: circulo, c: 1}
+  - {id: b, x: 230, y: 110, t: "B", forma: circulo, c: 1}
+  - {id: c, x: 370, y: 110, t: "C", sub: "error", forma: circulo, r: 24, c: 6}
+  - {id: d, x: 510, y: 110, t: "D", sub: "revierte C", forma: circulo, r: 26, c: 2}
+  - {id: main, x: 370, y: 45, t: "main", forma: etiqueta, c: 2}
+flechas:
+  - {id: f1, de: b, a: a}
+  - {id: f2, de: c, a: b}
+  - {id: f3, de: d, a: c}
+pasos:
+  - texto: "El commit **C** ha metido un error y ya está en `main`."
+    mostrar: [a, b, c, f1, f2, main]
+    resaltar: [c]
+  - texto: "`git revert C` crea un commit nuevo, **D**, que hace lo contrario de C. La historia no se toca: es seguro aunque ya hayas hecho `push`."
+    mostrar: [d, f3]
+    mover: {main: [510, 45]}
+    resaltar: [d]
+  - texto: "Volvamos atrás. `git reset --hard B` hace otra cosa: **mueve la rama** a B. C se queda sin rama, como si nunca hubiera existido."
+    ocultar: [d, f3]
+    mover: {main: [230, 45]}
+    cambiar: {c: {sub: "sin rama"}}
+    resaltar: [main, c]
+  - texto: "Regla práctica: **revert** para lo que ya compartiste; **reset** solo para commits que todavía están únicamente en tu ordenador."
+{{< /animacion >}}
+
 ---
 
 ## 7. Recuperar un fichero borrado

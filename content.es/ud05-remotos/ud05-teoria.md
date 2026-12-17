@@ -198,6 +198,37 @@ git push -u origin ruta-ifac
 
 La primera vez hace falta `-u origin <rama>`; después, `git push` a secas. Para borrarla del remoto cuando ya no sirva: `git push origin --delete ruta-ifac`.
 
+{{< animacion titulo="fetch, pull y push" alto="210" >}}
+nodos:
+  - {id: wd, x: 100, y: 120, t: "Tus ficheros", sub: "directorio de trabajo", w: 160, h: 60, c: 4}
+  - {id: loc, x: 320, y: 120, t: "Repo local", sub: "main · origin/main", forma: cilindro, w: 160, h: 72, c: 1}
+  - {id: gh, x: 540, y: 120, t: "GitHub", sub: "origin", forma: cilindro, w: 140, h: 72, c: 3}
+  - {id: nota, x: 320, y: 30, t: "", forma: texto, w: 400, h: 22}
+flechas:
+  - {id: f1, de: wd, a: loc, sin: true}
+  - {id: f2, de: loc, a: gh, sin: true}
+pasos:
+  - texto: "Tres sitios: tus ficheros, tu repositorio local (con la copia `origin/main` de lo último que viste en GitHub) y GitHub."
+    mostrar: [wd, loc, gh, f1, f2]
+  - texto: "`git fetch` **descarga** los commits nuevos de GitHub y actualiza `origin/main`. Tus ficheros y tu `main` **no cambian**."
+    mostrar: [nota]
+    cambiar: {nota: "git fetch"}
+    resaltar: [loc]
+    viaje: [{de: gh, a: loc, t: "commits nuevos", c: 3}]
+  - texto: "`git pull` es `fetch` + `merge`: descarga y además **junta** esos commits con tu rama, así que tus ficheros se actualizan."
+    cambiar: {nota: "git pull = fetch + merge"}
+    resaltar: [wd, loc]
+    viaje: [{de: gh, a: loc, t: "fetch", c: 3}, {de: loc, a: wd, t: "merge", c: 2, tras: 1000}]
+  - texto: "`git push` **sube** tus commits a GitHub para que los vean los demás."
+    cambiar: {nota: "git push"}
+    resaltar: [gh]
+    viaje: [{de: loc, a: gh, t: "tus commits", c: 1}]
+  - texto: "Si alguien subió antes que tú, GitHub **rechaza** el push (*non-fast-forward*). Solución: `git pull`, resolver si hace falta y volver a hacer `push`."
+    cambiar: {nota: "push rechazado: primero pull", gh: {sub: "va por delante"}}
+    resaltar: [gh]
+    viaje: [{de: gh, a: loc, t: "rechazado", c: 6}]
+{{< /animacion >}}
+
 ---
 
 ## 7. El `push` rechazado

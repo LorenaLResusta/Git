@@ -146,6 +146,39 @@ git bisect run ./comprueba-buscador.sh
 
 Por eso conviene que **cada commit funcione**: si hay commits a medias que no compilan, bisect se atasca (se saltan con `git bisect skip`).
 
+{{< animacion titulo="git bisect: búsqueda binaria del commit culpable" alto="170" >}}
+nodos:
+  - {id: k1, x: 50, y: 90, t: "1", forma: circulo, r: 20, c: 1}
+  - {id: k2, x: 127, y: 90, t: "2", forma: circulo, r: 20, c: 1}
+  - {id: k3, x: 204, y: 90, t: "3", forma: circulo, r: 20, c: 1}
+  - {id: k4, x: 281, y: 90, t: "4", forma: circulo, r: 20, c: 1}
+  - {id: k5, x: 358, y: 90, t: "5", forma: circulo, r: 20, c: 1}
+  - {id: k6, x: 435, y: 90, t: "6", forma: circulo, r: 20, c: 1}
+  - {id: k7, x: 512, y: 90, t: "7", forma: circulo, r: 20, c: 1}
+  - {id: k8, x: 589, y: 90, t: "8", forma: circulo, r: 20, c: 1}
+  - {id: g, x: 50, y: 30, t: "good", forma: etiqueta, c: 2}
+  - {id: bd, x: 589, y: 30, t: "bad", forma: etiqueta, c: 6}
+  - {id: hd, x: 281, y: 145, t: "probando", forma: etiqueta, c: 5}
+pasos:
+  - texto: "Ocho commits. En el 1 todo iba bien; en el 8 la web está rota. ¿Cuál lo rompió?"
+    mostrar: [k1, k2, k3, k4, k5, k6, k7, k8]
+  - texto: "`git bisect start`, `git bisect bad` (el actual) y `git bisect good` con el commit 1."
+    mostrar: [g, bd]
+  - texto: "Git salta **al medio** (commit 4). Lo pruebas: funciona → `git bisect good`. El fallo está entre 5 y 8."
+    mostrar: [hd]
+    cambiar: {k4: "✓", k1: "✓", k2: "✓", k3: "✓"}
+    mover: {g: [281, 30]}
+    resaltar: [k4]
+  - texto: "Salta al 6: está roto → `git bisect bad`. Ahora el fallo está entre 5 y 6."
+    mover: {hd: [435, 145], bd: [435, 30]}
+    cambiar: {k6: "✗", k7: "✗", k8: "✗"}
+    resaltar: [k6]
+  - texto: "Prueba el 5: roto. **El 5 es el culpable.** Con 8 commits bastan 3 pruebas; con 1000, unas 10. Termina con `git bisect reset`."
+    mover: {hd: [358, 145], bd: [358, 30]}
+    cambiar: {k5: "✗"}
+    resaltar: [k5]
+{{< /animacion >}}
+
 ---
 
 ## 4. `git blame`: quién cambió esta línea

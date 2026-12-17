@@ -69,6 +69,30 @@ flowchart TB
 
 Git se usa hoy en casi todos los proyectos de software, desde el núcleo Linux hasta el código de Windows. En la encuesta anual de Stack Overflow, más del 90 % de los desarrolladores dicen usarlo.
 
+{{< animacion titulo="Centralizado frente a distribuido" alto="230" >}}
+nodos:
+  - {id: srv, x: 320, y: 50, t: "Servidor", sub: "toda la historia", forma: cilindro, w: 130, h: 60, c: 4}
+  - {id: p1, x: 120, y: 180, t: "Laia", sub: "solo la última versión", forma: pc, w: 150, h: 62, c: 1}
+  - {id: p2, x: 320, y: 180, t: "Pere", sub: "solo la última versión", forma: pc, w: 150, h: 62, c: 1}
+  - {id: p3, x: 520, y: 180, t: "Tú", sub: "solo la última versión", forma: pc, w: 150, h: 62, c: 1}
+flechas:
+  - {id: f1, de: p1, a: srv, sin: true}
+  - {id: f2, de: p2, a: srv, sin: true}
+  - {id: f3, de: p3, a: srv, sin: true}
+pasos:
+  - texto: "**Centralizado** (como SVN): la historia vive solo en el servidor. Cada persona tiene únicamente la versión con la que trabaja."
+    mostrar: [srv, p1, p2, p3, f1, f2, f3]
+    viaje: [{de: srv, a: p1, t: "v3"}, {de: srv, a: p2, t: "v3"}, {de: srv, a: p3, t: "v3"}]
+  - texto: "Para guardar una versión o ver una antigua hay que hablar con el servidor. Si se cae o no hay red, **nadie puede hacer commits**."
+    cambiar: {srv: {t: "Servidor caído", sub: "sin servicio"}}
+    resaltar: [srv]
+  - texto: "**Distribuido** (Git): al clonar, cada persona se lleva **toda la historia**. Commits, ramas y `git log` funcionan sin red."
+    cambiar: {srv: {t: "GitHub", sub: "una copia más"}, p1: {sub: "historia completa"}, p2: {sub: "historia completa"}, p3: {sub: "historia completa"}}
+    resaltar: [p1, p2, p3]
+  - texto: "El servidor solo sirve para **compartir**: subes tus commits con `push` y traes los de los demás con `pull`. Si se pierde, cualquier clon lo recupera."
+    viaje: [{de: p3, a: srv, t: "push", c: 2}, {de: srv, a: p1, t: "pull", c: 3, tras: 900}]
+{{< /animacion >}}
+
 ---
 
 ## 3. Qué guarda Git: fotos, no diferencias
