@@ -1,0 +1,46 @@
+# Configuración del sitio Hugo del curso Git desde cero
+baseURL = "https://lorenalresusta.github.io/Git/"
+theme = "hugo-book"
+defaultContentLanguage = "es"
+title = "Git desde cero"
+locale = "es-es"
+copyright = "Git desde cero · Lorena López Resusta · Curso 2026/27"
+
+[languages]
+  [languages.es]
+    label = "Castellano"
+    weight = 1
+    contentDir = "content.es"
+    title = "Git desde cero"
+
+[params]
+  BookSection = '/'
+  BookToC = true
+  BookSearch = true
+  BookTheme = 'auto'
+  BookComments = false
+  BookPortableLinks = 'warning'
+  BookDateFormat = '02/01/2006'
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    style = "github"
+    noClasses = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[[languages.es.menus.after]]
+  name = "Portal de FP"
+  url = "https://lorenalresusta.github.io/FP/"
+  weight = 5
+[[languages.es.menus.after]]
+  name = "Documentación de Git"
+  url = "https://git-scm.com/docs"
+  weight = 10
+[[languages.es.menus.after]]
+  name = "Curso de Docker"
+  url = "https://lorenalresusta.github.io/Docker/"
+  weight = 20

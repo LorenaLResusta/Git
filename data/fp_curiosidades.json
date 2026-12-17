@@ -1,0 +1,148 @@
+{
+ "paginas": {
+  "ud01-que-es-git/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Git se escribió en unos diez días",
+    "texto": "Linus Torvalds empezó Git en abril de 2005 y, unos diez días después, ya lo usaba para el núcleo Linux. El primer commit de Git, hecho con el propio Git, es del 7 de abril de 2005.",
+    "fuente": "GitHub Blog · Git turns 20: a Q&A with Linus Torvalds",
+    "url": "https://github.blog/open-source/git/git-turns-20-a-qa-with-linus-torvalds/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Nació porque se acabó una licencia",
+    "texto": "De 2002 a 2005 el núcleo Linux usó BitKeeper, un sistema distribuido privativo que se podía usar gratis. En 2005 la empresa retiró ese uso gratuito y la comunidad de Linux decidió crear su propia herramienta: Git.",
+    "fuente": "Pro Git · Una breve historia de Git",
+    "url": "https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Una-breve-historia-de-Git"
+   }
+  ],
+  "ud02-primeros-commits/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El hash de tu commit se está jubilando",
+    "texto": "Los identificadores de commit son resúmenes SHA-1. Como SHA-1 ya no se considera seguro, Git tiene un plan para pasar a SHA-256 y convivir con repositorios antiguos durante la transición.",
+    "fuente": "Git · Hash function transition",
+    "url": "https://git-scm.com/docs/hash-function-transition"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Dos PDF distintos con la misma huella",
+    "texto": "En 2017 un equipo de investigadores publicó SHAttered: dos ficheros diferentes con el mismo resumen SHA-1. GitHub empezó a detectar y rechazar contenido con señales de ese ataque, y la detección se incorporó al propio Git.",
+    "fuente": "GitHub Blog · SHA-1 collision detection on GitHub.com",
+    "url": "https://github.blog/news-insights/company-news/sha-1-collision-detection-on-github-com/"
+   }
+  ],
+  "ud03-historia/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "checkout se partió en dos",
+    "texto": "Hasta 2019, git checkout servía para cambiar de rama y para recuperar ficheros, y confundía a todo el mundo. Git 2.23 añadió git switch (ramas) y git restore (ficheros) para separar las dos tareas.",
+    "fuente": "GitHub Blog · Highlights from Git 2.23",
+    "url": "https://github.blog/open-source/git/highlights-from-git-2-23/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "186 repositorios rebobinados de golpe",
+    "texto": "En noviembre de 2013 un complemento mal configurado de un desarrollador de Jenkins hizo push forzado de copias antiguas de 186 repositorios y dejó commits recientes sin rama. Se recuperaron gracias a los clones al día de otros desarrolladores y al soporte de GitHub.",
+    "fuente": "Jenkins · Summary report: git repository disruption incident of Nov 10th",
+    "url": "https://www.jenkins.io/blog/2013/11/25/summary-report-git-repository-disruption-incident-of-nov-10th/"
+   }
+  ],
+  "ud04-ramas/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "De master a main",
+    "texto": "Desde el 1 de octubre de 2020, los repositorios nuevos de GitHub se crean con la rama principal llamada main en lugar de master. Los repositorios existentes no cambiaron, y cada cuenta puede elegir otro nombre.",
+    "fuente": "GitHub Changelog · The default branch for newly-created repositories is now main",
+    "url": "https://github.blog/changelog/2020-10-01-the-default-branch-for-newly-created-repositories-is-now-main/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Windows, en ramas",
+    "texto": "En 2017 Microsoft pasó el código de Windows a Git: unos 3,5 millones de ficheros y 300 GB, con 4.352 ramas de trabajo activas y más de 8.000 push al día. Tuvo que crear un sistema de ficheros virtual (GVFS) para que Git aguantara.",
+    "fuente": "Microsoft DevBlogs · The largest Git repo on the planet",
+    "url": "https://devblogs.microsoft.com/bharry/the-largest-git-repo-on-the-planet/"
+   }
+  ],
+  "ud05-remotos/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "GitHub ya no acepta tu contraseña",
+    "texto": "Desde el 13 de agosto de 2021, GitHub no admite la contraseña de la cuenta para operaciones de Git. Hay que usar un token, una clave SSH o un gestor de credenciales.",
+    "fuente": "GitHub Changelog · Git password authentication is shutting down",
+    "url": "https://github.blog/changelog/2021-08-12-git-password-authentication-is-shutting-down/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Código guardado en el Ártico",
+    "texto": "El 2 de febrero de 2020 GitHub tomó una foto de todos los repositorios públicos activos y guardó 21 TB en 186 bobinas de película en una antigua mina de Svalbard (Noruega), bajo el permafrost, pensada para durar mil años.",
+    "fuente": "GitHub Blog · GitHub Archive Program: the journey to the Arctic",
+    "url": "https://github.blog/news-insights/company-news/github-archive-program-the-journey-of-the-worlds-open-source-code-to-the-arctic/"
+   }
+  ],
+  "ud06-equipo/ud06-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "GitHub Flow tiene fecha",
+    "texto": "Scott Chacon describió GitHub Flow en agosto de 2011, cuando GitHub tenía unas 35 personas y publicaba varias veces al día: main siempre desplegable, una rama por cambio y una pull request para revisarlo.",
+    "fuente": "Scott Chacon · GitHub Flow",
+    "url": "https://scottchacon.com/2011/08/31/github-flow/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "La puerta trasera que llegó por la confianza",
+    "texto": "Durante más de dos años, alguien que firmaba como «Jia Tan» se ganó la confianza del proyecto XZ Utils hasta poder publicar versiones con una puerta trasera (CVE-2024-3094). La descubrió en marzo de 2024 Andres Freund al notar que SSH gastaba demasiada CPU.",
+    "fuente": "Wikipedia · XZ Utils backdoor",
+    "url": "https://en.wikipedia.org/wiki/XZ_Utils_backdoor"
+   }
+  ],
+  "ud07-reescribir/ud07-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El reflog caduca",
+    "texto": "Por defecto Git guarda 90 días las entradas del reflog, pero solo 30 las de commits que ya no están en ninguna rama. Pasado ese tiempo, la limpieza automática puede borrarlos para siempre.",
+    "fuente": "Git · git-reflog",
+    "url": "https://git-scm.com/docs/git-reflog"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Prohibido forzar en master",
+    "texto": "En 2014 alguien hizo por error un push forzado de una rama sobre master en el repositorio de Chef, y todas las pull requests abiertas se llenaron de cambios ajenos. Tras deshacerlo, el equipo pidió a GitHub bloquear los push forzados en la rama principal de sus 221 repositorios.",
+    "fuente": "Chef Blog · Chef Client repo force push to master: post-mortem follow-up",
+    "url": "https://www.chef.io/blog/2014/12/08/chef-client-repo-force-push-to-master-post-mortem-followup/"
+   }
+  ],
+  "ud08-herramientas/ud08-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Semver lo escribió un fundador de GitHub",
+    "texto": "La especificación de versionado semántico (MAYOR.MENOR.PARCHE) la escribió Tom Preston-Werner, cofundador de GitHub e inventor de Gravatar.",
+    "fuente": "semver.org · Semantic Versioning 2.0.0",
+    "url": "https://semver.org/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un clon que ejecutaba código",
+    "texto": "En mayo de 2024 se corrigió CVE-2024-32002: un repositorio con submódulos preparado a propósito podía colocar un hook en .git y ejecutarlo durante el propio git clone, antes de que pudieras revisar nada. Mantener Git actualizado importa.",
+    "fuente": "Ubuntu Security · CVE-2024-32002",
+    "url": "https://ubuntu.com/security/CVE-2024-32002"
+   }
+  ],
+  "ud09-buenas-practicas/ud09-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El autor de Git Flow recomienda algo más simple",
+    "texto": "Vincent Driessen publicó Git Flow en 2010. En 2020 añadió una nota: si tu equipo hace entrega continua, mejor un flujo mucho más sencillo como GitHub Flow; Git Flow encaja en software con versiones explícitas.",
+    "fuente": "nvie.com · A successful Git branching model",
+    "url": "https://nvie.com/posts/a-successful-git-branching-model/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Una clave pública durante cinco años",
+    "texto": "Una empresa subcontratada subió en 2017 parte del código de la aplicación T-Connect de Toyota a un repositorio público de GitHub, con una clave de acceso dentro. Estuvo visible hasta septiembre de 2022 y daba acceso a datos de unos 296.000 clientes.",
+    "fuente": "GitGuardian · Toyota exposed a secret key on GitHub for five years",
+    "url": "https://blog.gitguardian.com/toyota-accidently-exposed-a-secret-key-publicly-on-github-for-five-years/"
+   }
+  ]
+ }
+}
