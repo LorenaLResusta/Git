@@ -125,6 +125,34 @@ Contraseñas, claves de API, tokens, claves privadas SSH o TLS, ficheros `.env` 
 
 Si el commit **todavía no se ha subido**, es mucho más fácil: `git reset --soft HEAD~1` (o `rebase -i` si está más atrás), saca el fichero, añádelo al `.gitignore` y vuelve a hacer el commit.
 
+{{< animacion titulo="Por qué borrar la clave en otro commit no basta" alto="220" >}}
+nodos:
+  - {id: c1, x: 70, y: 70, t: "1", forma: circulo, c: 1}
+  - {id: c2, x: 190, y: 70, t: "2", sub: ".env", forma: circulo, r: 26, c: 6}
+  - {id: c3, x: 310, y: 70, t: "3", sub: "sin .env", forma: circulo, r: 26, c: 1}
+  - {id: gh, x: 500, y: 70, t: "GitHub", sub: "repo público", forma: cilindro, w: 140, h: 70, c: 3}
+  - {id: bot, x: 500, y: 180, t: "Bot que busca claves", sub: "revisa cada push", w: 190, h: 50, c: 5}
+flechas:
+  - {id: f1, de: c2, a: c1}
+  - {id: f2, de: c3, a: c2}
+pasos:
+  - texto: "Por despiste, el commit 2 incluye `.env` con la contraseña de la base de datos."
+    mostrar: [c1, c2, f1]
+    resaltar: [c2]
+  - texto: "Haces `push`. El repositorio es público."
+    mostrar: [gh]
+    viaje: [{de: c2, a: gh, t: "push", c: 3}]
+  - texto: "Te das cuenta y haces el commit 3, que borra `.env`. Pero **el commit 2 sigue en la historia**: cualquiera puede verlo con `git show`."
+    mostrar: [c3, f2]
+    resaltar: [c2]
+  - texto: "Hay bots que leen los push públicos en tiempo real. La clave puede quedar expuesta **en segundos**."
+    mostrar: [bot]
+    resaltar: [bot]
+    viaje: [{de: gh, a: bot, t: "clave", c: 6}]
+  - texto: "Lo que sí funciona: **revocar y cambiar la clave** ya, y prevenir con `.gitignore` y un escáner de secretos antes del commit."
+    cambiar: {bot: {sub: "la clave ya no sirve"}}
+{{< /animacion >}}
+
 ---
 
 ## 4. Commits firmados

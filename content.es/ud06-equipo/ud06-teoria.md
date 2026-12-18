@@ -41,6 +41,39 @@ Las reglas:
 
 Ramas **cortas** (horas o pocos días) y PR **pequeñas**: son más fáciles de revisar y dan menos conflictos.
 
+{{< animacion titulo="GitHub Flow en cinco pasos" alto="220" >}}
+nodos:
+  - {id: c1, x: 70, y: 60, t: "v1", forma: circulo, c: 1}
+  - {id: b1, x: 210, y: 160, t: "1", forma: circulo, c: 3}
+  - {id: b2, x: 330, y: 160, t: "2", forma: circulo, c: 3}
+  - {id: pr, x: 480, y: 160, t: "Pull request", sub: "revisión + pruebas", w: 150, h: 54, c: 5}
+  - {id: m, x: 570, y: 60, t: "v2", forma: circulo, c: 2}
+  - {id: main, x: 70, y: 18, t: "main", forma: etiqueta, c: 2}
+  - {id: rama, x: 270, y: 205, t: "mapa-rutas", forma: etiqueta, c: 3}
+flechas:
+  - {id: f1, de: b1, a: c1}
+  - {id: f2, de: b2, a: b1}
+  - {id: f3, de: b2, a: pr, discont: true}
+  - {id: f4, de: m, a: c1}
+  - {id: f5, de: m, a: b2}
+pasos:
+  - texto: "`main` siempre funciona y se puede publicar."
+    mostrar: [c1, main]
+  - texto: "Para cada tarea, una **rama** con nombre claro desde `main`, y commits pequeños en ella."
+    mostrar: [b1, b2, f1, f2, rama]
+    resaltar: [rama]
+  - texto: "Subes la rama y abres una **pull request**: el equipo revisa el código y GitHub Actions pasa las pruebas."
+    mostrar: [pr, f3]
+    resaltar: [pr]
+    viaje: [{de: b2, a: pr, t: "push", c: 3}]
+  - texto: "Con la aprobación y las pruebas en verde, se **fusiona** en `main`."
+    mostrar: [m, f4, f5]
+    mover: {main: [570, 18]}
+    resaltar: [m]
+  - texto: "Se **borra la rama** y se publica. La siguiente tarea vuelve a empezar desde el `main` actualizado."
+    ocultar: [rama, pr, f3]
+{{< /animacion >}}
+
 ---
 
 ## 2. Incidencias: qué hay que hacer

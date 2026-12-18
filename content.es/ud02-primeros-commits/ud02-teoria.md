@@ -33,6 +33,34 @@ flowchart LR
 
 ¿Por qué dos pasos? Porque a menudo cambias varias cosas a la vez (arreglas un error y, de paso, cambias un color) y conviene guardarlas en **commits separados**, cada uno con su explicación. El área de preparación te deja elegir.
 
+{{< animacion titulo="Un cambio recorre las tres zonas" alto="200" >}}
+nodos:
+  - {id: wd, x: 110, y: 100, t: "Directorio de trabajo", sub: "limpio", w: 180, h: 64, c: 4}
+  - {id: idx, x: 320, y: 100, t: "Índice (staging)", sub: "vacío", w: 170, h: 64, c: 2}
+  - {id: rep, x: 530, y: 100, t: "Repositorio .git", sub: "2 commits", forma: cilindro, w: 170, h: 74, c: 3}
+  - {id: c1, x: 215, y: 175, t: "git add", forma: texto, w: 80, h: 20}
+  - {id: c2, x: 425, y: 175, t: "git commit", forma: texto, w: 90, h: 20}
+flechas:
+  - {id: f1, de: wd, a: idx}
+  - {id: f2, de: idx, a: rep}
+pasos:
+  - texto: "Las tres zonas: tus ficheros (**directorio de trabajo**), lo que irá en el próximo commit (**índice**) y la historia guardada (**repositorio**)."
+    mostrar: [wd, idx, rep, f1, f2]
+  - texto: "Editas `index.html`. Git lo ve como **modificado**, pero todavía no está preparado para guardarse."
+    cambiar: {wd: {sub: "index.html modificado"}}
+    resaltar: [wd]
+  - texto: "`git add index.html` copia ese cambio al índice: ya está **preparado** (*staged*)."
+    mostrar: [c1]
+    cambiar: {idx: {sub: "index.html"}}
+    resaltar: [idx, f1]
+    viaje: [{de: wd, a: idx, t: "index.html", c: 1}]
+  - texto: "`git commit -m \"Añade la portada\"` guarda en el repositorio una foto de todo lo preparado. El índice vuelve a coincidir con el último commit."
+    mostrar: [c2]
+    cambiar: {idx: {sub: "vacío"}, rep: {sub: "3 commits"}, wd: {sub: "limpio"}}
+    resaltar: [rep, f2]
+    viaje: [{de: idx, a: rep, t: "commit a1b2", c: 3}]
+{{< /animacion >}}
+
 ---
 
 ## 2. Los estados de un fichero
