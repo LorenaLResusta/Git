@@ -11,5 +11,6 @@ La idea que hace a Git tan potente: líneas de trabajo paralelas que no se moles
 |---|---|
 | [Aprende](/ud04-ramas/ud04-teoria/) | Qué es una rama por dentro, `branch` y `switch`, fusión rápida y de tres vías, conflictos paso a paso, borrar ramas y nombres |
 | [Practica](/ud04-ramas/ud04-practicas/) | Una rama por ruta, una fusión rápida y otra de tres vías, tu primer conflicto, un conflicto con tres ficheros y un reto |
+| [Juego](/ud04-ramas/ud04-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Tiempo orientativo:** 5 horas.

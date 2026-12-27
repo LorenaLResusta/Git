@@ -153,6 +153,9 @@ pasos:
     cambiar: {bot: {sub: "la clave ya no sirve"}}
 {{< /animacion >}}
 
+> [!TIP]
+> **Simulacro.** Imagina que tu clave se publica hoy. ¿Sabes en qué página se anula? Búscala ahora y apúntala: con prisas cuesta mucho más.
+
 ---
 
 ## 4. Commits firmados
@@ -253,3 +256,6 @@ Y en la página del repositorio, una **descripción**, unos **temas** (*topics*)
 
 > [!NOTE]
 > **En el curso de especialización.** [Metodología DevOps · UD04 · 5. Validación: calidad, seguridad y dependencias](https://lorenalresusta.github.io/Metodologia-DevOps/ud04-repositorios/ud04-teoria/#5-validación-calidad-seguridad-y-dependencias) añade al repositorio análisis de secretos, dependencias y vulnerabilidades, y [Integración continua · UD01 · 4. Autenticación y autorización de las integraciones](https://lorenalresusta.github.io/Integracion-Continua/ud01-repositorios/ud01-teoria/#4-autenticación-y-autorización-de-las-integraciones) explica cómo guardan secretos los pipelines.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud09-buenas-practicas/ud09-juego/): quiz, parejas y caza de errores.

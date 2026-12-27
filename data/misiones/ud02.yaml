@@ -1,0 +1,53 @@
+quiz:
+- q: "¿Para qué sirve el área de preparación?"
+  o: ["Para elegir qué cambios entran en el próximo commit", "Para guardar copias en GitHub", "Para probar la web", "Para borrar ficheros"]
+  e: "Así puedes separar en dos commits dos cambios hechos a la vez."
+  ref: "1-las-tres-zonas"
+- q: "En `git status -s` ves ` M index.html`, con la M en la segunda columna. ¿Qué significa?"
+  o: ["Está modificado, pero sin preparar", "Está preparado", "Es un fichero nuevo", "Se ha movido"]
+  e: "La primera columna es lo preparado y la segunda, lo que falta por preparar."
+  ref: "2-los-estados-de-un-fichero"
+- q: "Has creado `mapa.html` y ejecutas `git commit -am \"Añade el mapa\"`. ¿Qué pasa con `mapa.html`?"
+  o: ["No entra en el commit", "Entra como los demás", "Se borra", "Se renombra"]
+  e: "La opción `-a` solo prepara ficheros que ya tenían seguimiento."
+  ref: "3-el-primer-commit"
+- q: "Quieres preparar solo una parte de los cambios de un fichero. ¿Qué usas?"
+  o: ["`git add -p`", "`git add .`", "`git add -u`", "`git diff --staged`"]
+  e: "Git te pregunta trozo a trozo."
+  ref: "3-el-primer-commit"
+- q: "Has preparado todos los cambios y `git diff` no muestra nada. ¿Por qué?"
+  o: ["Compara con lo ya preparado, y no queda nada fuera", "Has perdido los cambios", "El fichero está vacío", "Git está mal instalado"]
+  e: "Para ver lo que va a entrar en el commit, usa `git diff --staged`."
+  ref: "4-ver-qué-has-cambiado-git-diff"
+- q: "¿Qué hace `git rm --cached datos.csv`?"
+  o: ["Deja de vigilarlo y lo mantiene en el disco", "Lo borra del disco", "Lo borra de todos los commits", "Lo prepara para subir"]
+  e: "Ojo: sigue estando en los commits anteriores."
+  ref: "5-borrar-renombrar-y-mover"
+- q: "¿Qué ignora la regla `/notas.txt`?"
+  o: ["Solo el `notas.txt` de la raíz", "Todos los `notas.txt`", "Todos los `.txt`", "La carpeta `notas`"]
+  e: "La barra inicial ancla la regla a la carpeta del `.gitignore`."
+  ref: "6-gitignore-lo-que-git-no-debe-ver"
+parejas:
+- ["`git add`", "Prepara cambios"]
+- ["`git commit`", "Guarda lo preparado en la historia"]
+- ["`??`", "Fichero sin seguimiento"]
+- ["`git diff --staged`", "Lo que entrará en el commit"]
+- ["`.gitignore`", "Lista de lo que Git no debe ver"]
+- ["`git mv`", "Renombra y prepara en un paso"]
+caza:
+  titulo: "Fichero .gitignore de una web con Node y claves, con tres errores"
+  lineas:
+  - ["# Dependencias"]
+  - ["node_modules/"]
+  - ["# Generados"]
+  - ["public/"]
+  - ["!public/robots.txt"]
+  - ["# Secretos"]
+  - [".env.example", "Este sí se sube: enseña qué variables hacen falta, con valores de mentira."]
+  - ["!.env", "La exclamación crea una excepción, así que Git vigilaría el fichero de secretos. Debe ser .env."]
+  - ["*.key"]
+  - ["# Sistema y editor"]
+  - [".DS_Store"]
+  - ["*.swp"]
+  - ["# Código"]
+  - ["*.html", "Las páginas son el proyecto. Si las ignoras, los ficheros nuevos no llegarán al repositorio."]

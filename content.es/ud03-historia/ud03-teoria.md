@@ -242,6 +242,9 @@ pasos:
   - texto: "Regla práctica: **revert** para lo que ya compartiste; **reset** solo para commits que todavía están únicamente en tu ordenador."
 {{< /animacion >}}
 
+> [!TIP]
+> **Dos preguntas para elegir.** ¿Está en un commit? ¿Lo tiene alguien más? Si no está en un commit, `restore`. Si lo está y solo lo tienes tú, `reset`. Si ya lo tienen los demás, `revert`.
+
 ---
 
 ## 7. Recuperar un fichero borrado
@@ -294,3 +297,6 @@ Mientras un fichero haya estado en algún commit, Git lo puede traer de vuelta.
 
 > [!NOTE]
 > **En el curso de especialización.** [Integración continua · UD01 · 6. Copias de seguridad y recuperación](https://lorenalresusta.github.io/Integracion-Continua/ud01-repositorios/ud01-teoria/#6-copias-de-seguridad-y-recuperación) aplica estas ideas a la recuperación de repositorios de todo un equipo.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud03-historia/ud03-juego/): quiz, parejas y caza de errores.

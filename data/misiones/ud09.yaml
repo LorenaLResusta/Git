@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Por qué conviene que cada commit funcione?"
+  o: ["Para poder usar `bisect` y `revert` en cualquier punto", "Para que ocupe menos", "Porque Git lo exige", "Para que sea más corto"]
+  e: "Un commit roto a medias estorba al buscar un error."
+  ref: "1-una-historia-que-se-pueda-leer"
+- q: "¿Qué tipo de commit convencional NO cambia el número de versión?"
+  o: ["`docs:`", "`fix:`", "`feat:`", "`feat!:`"]
+  e: "Documentar no cambia lo que usa la gente."
+  ref: "1-una-historia-que-se-pueda-leer"
+- q: "¿Qué modelo encaja con una app de escritorio que mantiene varias versiones a la vez?"
+  o: ["Git Flow", "Trunk-based", "GitHub Flow", "Ninguno"]
+  e: "Tiene ramas para integrar, preparar versiones y hacer arreglos urgentes."
+  ref: "2-modelos-de-ramas"
+- q: "¿Qué contiene `.env.example`?"
+  o: ["Los nombres de las variables con valores de mentira", "Las claves reales", "Las claves cifradas", "El historial de claves"]
+  e: "Así el equipo sabe qué debe configurar."
+  ref: "3-secretos-lo-que-nunca-debe-entrar-en-un-commit"
+- q: "Has hecho un commit con una clave, pero aún no lo has subido. ¿Qué puedes hacer?"
+  o: ["Deshacerlo, sacar el fichero y repetir el commit", "Nada, ya es pública", "Subirlo y borrarlo después", "Cambiar el nombre del fichero"]
+  e: "Mientras no salga de tu equipo, se arregla con `git reset --soft HEAD~1`."
+  ref: "3-secretos-lo-que-nunca-debe-entrar-en-un-commit"
+- q: "¿Qué consigue la marca «Verified» de GitHub?"
+  o: ["Demostrar que el commit se firmó con tu clave", "Que el código no tiene errores", "Que pasó las pruebas", "Que el repositorio es público"]
+  e: "El nombre y el correo los puede escribir cualquiera."
+  ref: "4-commits-firmados"
+- q: "Un repositorio público no tiene licencia. ¿Qué puede hacer otra persona con el código?"
+  o: ["Legalmente, no puede reutilizarlo", "Lo que quiera", "Venderlo", "Usarlo si cita a la autora"]
+  e: "Si quieres que lo usen, añade un fichero `LICENSE`."
+  ref: "6-un-repositorio-presentable"
+parejas:
+- ["Git LFS", "Guarda un puntero y deja fuera el fichero grande"]
+- ["«Push protection»", "Rechaza subidas que contienen claves"]
+- ["`feat:`", "Función nueva"]
+- ["«Feature flag»", "Interruptor que oculta lo no terminado"]
+- ["`CONTRIBUTING.md`", "Explica cómo proponer cambios"]
+- ["`git filter-repo`", "Reescribe la historia sin un fichero"]
+caza:
+  titulo: "Plan tras subir una contraseña a GitHub, con tres errores"
+  lineas:
+  - ["Aviso: el fichero .env está en un repositorio público"]
+  - ["1. Borrar el fichero en un commit nuevo y dar el caso por cerrado", "Sigue en los commits anteriores. Lo que arregla el problema es revocar la clave."]
+  - ["2. Crear una contraseña nueva"]
+  - ["3. Revisar si alguien usó la antigua"]
+  - ["4. Esperar a mañana para avisar al equipo", "Hay robots que encuentran claves en minutos. Se actúa y se avisa al momento."]
+  - ["5. Añadir .env al .gitignore"]
+  - ["6. Sacarlo del seguimiento con git rm --cached"]
+  - ["7. Crear .env.example con la contraseña nueva", "Lleva valores de mentira. Así se filtraría otra vez."]
+  - ["8. Añadir un hook que detecte secretos"]

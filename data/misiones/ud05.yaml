@@ -1,0 +1,51 @@
+quiz:
+- q: "¿Qué es `origin`?"
+  o: ["El nombre habitual del remoto principal", "La primera rama", "El primer commit", "El usuario de GitHub"]
+  e: "Es solo un nombre corto para una URL."
+  ref: "1-remotos"
+- q: "Usas una URL HTTPS y GitHub rechaza tu contraseña. ¿Qué necesitas?"
+  o: ["Un token personal o un gestor de credenciales", "Una contraseña más larga", "Otra cuenta", "Reinstalar Git"]
+  e: "GitHub no acepta contraseñas para Git desde 2021."
+  ref: "2-https-o-ssh"
+- q: "¿Qué clave SSH pegas en GitHub?"
+  o: ["La pública, la que acaba en `.pub`", "La privada", "Las dos", "La frase de paso"]
+  e: "La privada no sale nunca de tu equipo."
+  ref: "2-https-o-ssh"
+- q: "¿Para qué sirve `-u` en `git push -u origin main`?"
+  o: ["Enlaza tu rama con la del remoto", "Sube todas las ramas", "Fuerza la subida", "Sube las etiquetas"]
+  e: "Después basta con `git push` y `git pull`."
+  ref: "3-subir-un-repositorio-que-ya-tienes"
+- q: "¿Qué descarga `git clone`?"
+  o: ["El proyecto con toda su historia", "Solo la última versión", "Solo los ficheros de texto", "Solo tus commits"]
+  e: "Además crea el remoto `origin`."
+  ref: "4-clonar"
+- q: "`git status` dice `behind 'origin/main' by 3 commits`. ¿Qué haces?"
+  o: ["`git pull`", "`git push`", "`git push --force`", "`git init`"]
+  e: "El remoto tiene tres commits que tú no tienes."
+  ref: "5-ramas-de-seguimiento"
+- q: "¿En qué se diferencia `git pull` de `git fetch`?"
+  o: ["`pull` además integra los cambios en tu rama", "`pull` no usa la red", "`fetch` sube commits", "No se diferencian"]
+  e: "Con `fetch` puedes mirar antes de mezclar."
+  ref: "6-fetch-pull-y-push"
+parejas:
+- ["`git remote -v`", "Lista los remotos y sus URL"]
+- ["`git fetch`", "Descarga novedades sin tocar tus ficheros"]
+- ["`git push`", "Sube tus commits"]
+- ["`origin/main`", "Última foto que tienes de la rama remota"]
+- ["`ahead`", "Tienes commits sin subir"]
+- ["`diverged`", "Hay commits nuevos en los dos lados"]
+caza:
+  titulo: "Guía para subir tu repositorio a GitHub, con tres errores"
+  lineas:
+  - ["# 1. Crear la clave"]
+  - ["ssh-keygen -t ed25519 -C \"marta@portatil\""]
+  - ["# 2. Copiar la clave que se pega en GitHub"]
+  - ["cat ~/.ssh/id_ed25519", "Esa es la privada. Se copia la que acaba en .pub."]
+  - ["# 3. Comprobar la conexión"]
+  - ["ssh -T git@github.com"]
+  - ["# 4. Crear en GitHub un repositorio con README", "Debe estar vacío. Si GitHub crea un commit, las dos historias no encajan."]
+  - ["# 5. Enlazar y subir"]
+  - ["git remote add origin git@github.com:marta-llorca/rutes.git"]
+  - ["git push -u origin main"]
+  - ["# 6. Si otro día el push se rechaza"]
+  - ["git push --force", "Borraría los commits de tus compañeros. Primero git pull y después git push."]

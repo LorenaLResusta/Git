@@ -1,0 +1,53 @@
+quiz:
+- q: "¿Qué orden enseña solo los cinco últimos commits?"
+  o: ["`git log -n 5`", "`git log --stat`", "`git show 5`", "`git log HEAD~5`"]
+  e: "`-n` limita la cantidad."
+  ref: "1-leer-la-historia-git-log"
+- q: "¿Qué commit es `HEAD~3`?"
+  o: ["El que está tres antes del actual", "El tercero de la historia", "El tercer fichero", "Tres commits después"]
+  e: "`HEAD` es donde estás y la virgulilla cuenta hacia atrás."
+  ref: "2-nombrar-commits"
+- q: "Quieres ver cómo era `index.html` hace dos commits, sin tocar nada. ¿Qué escribes?"
+  o: ["`git show HEAD~2:index.html`", "`git reset --hard HEAD~2`", "`git restore index.html`", "`git revert HEAD~2`"]
+  e: "`show` solo muestra. Las demás cambian ficheros o historia."
+  ref: "3-viajar-a-una-versión-antigua"
+- q: "Vas a trabajar a partir de un commit antiguo. ¿Qué conviene hacer?"
+  o: ["Crear una rama desde ahí con `git switch -c`", "Hacer commits en HEAD separado", "Borrar los commits posteriores", "Editar `.git` a mano"]
+  e: "Sin rama, esos commits quedarían sueltos al volver a `main`."
+  ref: "3-viajar-a-una-versión-antigua"
+- q: "¿Qué riesgo tiene `git restore index.html`?"
+  o: ["Pierdes los cambios sin confirmar de ese fichero", "Borra el último commit", "Borra la rama", "Sube el fichero"]
+  e: "Mira antes `git diff`. Lo que no estuvo en un commit no se recupera."
+  ref: "4-deshacer-elige-según-dónde-está-el-cambio"
+- q: "Has hecho un commit y le falta un fichero. Aún no lo has subido. ¿Qué haces?"
+  o: ["Lo preparas y usas `git commit --amend`", "Borras el repositorio", "Usas `git revert`", "Haces `git reset --hard`"]
+  e: "`--amend` sustituye el último commit por uno nuevo."
+  ref: "4-deshacer-elige-según-dónde-está-el-cambio"
+- q: "¿Qué deja `git reset HEAD~1`, sin más opciones?"
+  o: ["Los cambios en tus ficheros, sin preparar", "Los cambios preparados", "Los ficheros como en el commit anterior", "Un commit nuevo que deshace"]
+  e: "Es el modo `--mixed`, el que se usa por defecto."
+  ref: "6-git-reset-mover-la-rama-hacia-atrás"
+parejas:
+- ["`git log --grep`", "Busca una palabra en los mensajes"]
+- ["`git log -S`", "Busca un texto añadido o quitado en el código"]
+- ["`git revert`", "Crea un commit que hace lo contrario"]
+- ["`git reset --hard`", "Tira los commits y su trabajo"]
+- ["`git restore --staged`", "Saca un fichero de la preparación"]
+- ["HEAD separado", "Estás en un commit y no en una rama"]
+caza:
+  titulo: "Plan para deshacer errores, con tres errores"
+  lineas:
+  - ["# Ver la historia con el dibujo de las ramas"]
+  - ["git log --oneline --graph --all"]
+  - ["# Sacar .env de la preparación sin perder su contenido"]
+  - ["git restore .env", "Falta --staged. Tal como está, la orden actúa sobre el fichero, no sobre la preparación."]
+  - ["# Cambiar el mensaje del último commit, sin subir"]
+  - ["git commit --amend -m \"Añade la hoja de estilos\""]
+  - ["# Deshacer un commit que ya tiene todo el equipo"]
+  - ["git reset --hard HEAD~1", "En un commit compartido se usa git revert, que no borra historia."]
+  - ["# Rehacer el último commit local conservando los cambios"]
+  - ["git reset --soft HEAD~1"]
+  - ["# Mirar el proyecto hace dos commits"]
+  - ["git switch --detach HEAD~2"]
+  - ["# Volver a la rama principal"]
+  - ["git revert main", "revert crea un commit inverso. Para volver a la rama se usa git switch main."]

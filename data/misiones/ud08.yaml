@@ -1,0 +1,52 @@
+quiz:
+- q: "¿En qué se diferencia una etiqueta de una rama?"
+  o: ["La etiqueta no se mueve con los commits nuevos", "La etiqueta guarda ficheros", "La rama no apunta a commits", "En nada"]
+  e: "Por eso sirve para marcar versiones publicadas."
+  ref: "1-etiquetas-nombres-fijos-para-versiones"
+- q: "Cambias todas las URL de tu web y los enlaces antiguos dejan de funcionar. Estabas en la 1.4.2. ¿Qué versión toca?"
+  o: ["2.0.0", "1.5.0", "1.4.3", "1.4.2"]
+  e: "Un cambio incompatible sube el número MAYOR."
+  ref: "1-etiquetas-nombres-fijos-para-versiones"
+- q: "Has escrito un `pre-commit`, pero Git no lo ejecuta. ¿Qué compruebas primero?"
+  o: ["Que el fichero tiene permiso de ejecución", "Que está en GitHub", "Que tiene extensión `.txt`", "Que hay una etiqueta"]
+  e: "Se arregla con `chmod +x`. Tampoco debe llevar `.sample`."
+  ref: "2-hooks-scripts-que-se-ejecutan-solos"
+- q: "Acabas una sesión de `git bisect`. ¿Cómo vuelves a donde estabas?"
+  o: ["`git bisect reset`", "`git bisect good`", "`git reset --hard`", "`git bisect skip`"]
+  e: "Si no lo haces, te quedas en un commit intermedio."
+  ref: "3-git-bisect-qué-commit-lo-rompió"
+- q: "¿Qué dice `git blame` de cada línea?"
+  o: ["El último commit que la cambió, con autor y fecha", "Quién creó el fichero", "Si tiene errores", "Cuántas veces se ha leído"]
+  e: "Sirve para encontrar el contexto, no culpables."
+  ref: "4-git-blame-quién-cambió-esta-línea"
+- q: "En los diffs cambian todas las líneas porque unos usan Windows y otros Linux. ¿Qué fichero lo arregla?"
+  o: ["`.gitattributes`", "`.gitignore`", "`README.md`", "`CODEOWNERS`"]
+  e: "Fija los finales de línea para todo el equipo."
+  ref: "5-pequeñas-utilidades"
+- q: "¿Dónde se escriben los flujos de GitHub Actions?"
+  o: ["En `.github/workflows/`", "En `.git/hooks/`", "En `.gitattributes`", "En `~/.gitconfig`"]
+  e: "Son ficheros YAML que viajan con el repositorio."
+  ref: "6-hooks-en-el-servidor-github-actions"
+parejas:
+- ["Etiqueta anotada", "Guarda autor, fecha y mensaje"]
+- ["PARCHE", "Arreglo que no cambia nada para quien lo usa"]
+- ["`commit-msg`", "Hook que revisa el mensaje"]
+- ["`git bisect`", "Búsqueda binaria del commit que rompió algo"]
+- ["`git grep`", "Busca en los ficheros con seguimiento"]
+- ["«Release»", "Página de GitHub con notas y descargas"]
+caza:
+  titulo: "Pasos para publicar una versión, con tres errores"
+  lineas:
+  - ["# La 1.2.0 funciona; ahora hay una función nueva y compatible"]
+  - ["git switch main"]
+  - ["git pull"]
+  - ["# Etiquetar"]
+  - ["git tag -a v1.2.1 -m \"Añade el buscador\"", "Una función nueva y compatible sube MENOR: v1.3.0."]
+  - ["git show v1.2.1"]
+  - ["# Subir la etiqueta"]
+  - ["git push", "git push no sube etiquetas. Hace falta git push origin seguido del nombre, o git push --tags."]
+  - ["# Otro día: ¿qué commit rompió el mapa?"]
+  - ["git bisect start"]
+  - ["git bisect bad"]
+  - ["git bisect good HEAD", "HEAD es el que falla. Como bueno se indica un commit antiguo que funcionaba, por ejemplo v1.2.0."]
+  - ["git bisect reset"]

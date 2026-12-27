@@ -135,6 +135,9 @@ Closes #12
 
 Una PR **sigue a la rama**, no a unos commits concretos. Si te piden cambios, haz más commits en la misma rama y `git push`: aparecen solos en la PR. No hace falta abrir otra.
 
+> [!TIP]
+> **La prueba de los diez minutos.** Si tu PR no se puede revisar en diez minutos, pártela en dos. Te la aprobarán antes y con mejores comentarios.
+
 ---
 
 ## 4. Revisar código
@@ -306,3 +309,6 @@ git push
 
 > [!NOTE]
 > **En el curso de especialización.** [Metodología DevOps · UD04 · 4. Proteger el código fuente](https://lorenalresusta.github.io/Metodologia-DevOps/ud04-repositorios/ud04-teoria/#4-proteger-el-código-fuente) configura *rulesets*, CODEOWNERS y revisiones obligatorias para un equipo, y [Integración continua · UD05 · 3. La cola de fusión](https://lorenalresusta.github.io/Integracion-Continua/ud05-rama-estable/ud05-teoria/#3-la-cola-de-fusión) explica cómo fusionar muchas PR seguidas sin romper `main`.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud06-equipo/ud06-juego/): quiz, parejas y caza de errores.

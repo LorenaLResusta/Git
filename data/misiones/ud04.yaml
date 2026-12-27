@@ -1,0 +1,51 @@
+quiz:
+- q: "¿Qué es una rama por dentro?"
+  o: ["Una etiqueta con el hash de un commit", "Una copia de todos los ficheros", "Una carpeta nueva", "Un fichero comprimido"]
+  e: "Por eso se crea al instante y casi no ocupa."
+  ref: "2-qué-es-una-rama-por-dentro"
+- q: "Tras cambiar a `main`, el fichero que creaste en tu rama ya no está. ¿Qué ha pasado?"
+  o: ["Está en su rama; al volver, aparece", "Se ha borrado para siempre", "Lo ha ignorado `.gitignore`", "Se ha subido a GitHub"]
+  e: "Git pone los ficheros como estaban en el último commit de cada rama."
+  ref: "3-crear-y-cambiar-de-rama"
+- q: "¿Qué hace `git switch -`?"
+  o: ["Vuelve a la rama anterior", "Borra la rama", "Crea una rama sin nombre", "Lista las ramas"]
+  e: "Muy cómodo para ir y volver entre dos ramas."
+  ref: "3-crear-y-cambiar-de-rama"
+- q: "Quieres meter `ruta-montgo` en `main`. ¿Qué haces primero?"
+  o: ["Cambiar a `main`", "Cambiar a `ruta-montgo`", "Borrar `main`", "Hacer `git push`"]
+  e: "La fusión siempre entra en la rama donde estás."
+  ref: "4-fusión-rápida-fast-forward"
+- q: "¿Cuántos padres tiene el commit de una fusión de tres vías?"
+  o: ["Dos", "Uno", "Tres", "Ninguno"]
+  e: "Uno por cada rama que se junta."
+  ref: "5-fusión-de-tres-vías"
+- q: "¿Cuándo aparece un conflicto?"
+  o: ["Las dos ramas cambian las mismas líneas", "Las ramas tienen nombres parecidos", "Hay más de dos ramas", "Cambian ficheros distintos"]
+  e: "Git no puede decidir por ti cuál es la buena."
+  ref: "6-conflictos"
+- q: "`git branch -d prueba` se niega a borrar. ¿Qué te está avisando?"
+  o: ["La rama tiene commits sin fusionar", "La rama no existe", "No tienes permisos", "Falta conexión"]
+  e: "`-D` la borraría igualmente, y ese trabajo quedaría sin rama."
+  ref: "7-borrar-ramas"
+parejas:
+- ["`git switch -c`", "Crea una rama y cambia a ella"]
+- ["Fusión rápida", "Solo mueve la etiqueta hacia delante"]
+- ["`git merge --abort`", "Deja todo como antes de fusionar"]
+- ["`=======`", "Separa las dos versiones de un conflicto"]
+- ["`git branch --merged`", "Lista las ramas ya fusionadas"]
+- ["`hotfix/`", "Prefijo de un arreglo urgente"]
+caza:
+  titulo: "Pasos para fusionar una rama con un conflicto, con tres errores"
+  lineas:
+  - ["# Meter la rama ruta-montgo en main"]
+  - ["git switch ruta-montgo", "Se fusiona en la rama actual. Primero hay que estar en main."]
+  - ["git merge ruta-montgo"]
+  - ["# CONFLICT (content): Merge conflict in index.html"]
+  - ["git status"]
+  - ["# Editar index.html y dejar la versión buena"]
+  - ["# Dejar las marcas <<<<<<< para que Git sepa dónde estaba", "Hay que borrar las tres marcas o se guardarán en la web."]
+  - ["grep -n \"<<<<<<<\" index.html"]
+  - ["git add index.html"]
+  - ["git merge --abort", "Eso cancela la fusión y tira la resolución. Se termina con git commit."]
+  - ["# Borrar la rama ya fusionada"]
+  - ["git branch -d ruta-montgo"]

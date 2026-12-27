@@ -169,6 +169,9 @@ No se crea ningún commit nuevo. La historia sigue siendo una línea recta.
 > [!IMPORTANT]
 > **Se fusiona *en* la rama actual.** `git merge X` trae X a la rama donde estás. Para meter tu rama en `main`, primero `git switch main` y luego `git merge tu-rama`. Es el error más típico al empezar.
 
+> [!TIP]
+> **Di la frase en voz alta antes de fusionar:** «estoy en… y traigo…». Si no te sale la primera parte, ejecuta `git status`.
+
 ---
 
 ## 5. Fusión de tres vías
@@ -393,3 +396,6 @@ En minúsculas, con guiones, sin espacios ni tildes. El nombre debe decir **qué
 
 > [!NOTE]
 > **En el curso de especialización.** [Integración continua · UD01 · 2. Fusionar, rebasar y resolver conflictos](https://lorenalresusta.github.io/Integracion-Continua/ud01-repositorios/ud01-teoria/#2-fusionar-rebasar-y-resolver-conflictos) lleva las fusiones a un equipo con ramas estables y pipelines.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud04-ramas/ud04-juego/): quiz, parejas y caza de errores.

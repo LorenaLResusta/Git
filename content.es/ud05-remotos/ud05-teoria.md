@@ -283,6 +283,9 @@ En el curso usamos la fusión (`false`) hasta llegar a la unidad 7.
 > [!CAUTION]
 > **Nunca respondas a un rechazo con `git push --force`.** Sobrescribe la rama del remoto con la tuya y **borra los commits de tus compañeros**. Si alguna vez necesitas forzar (tu propia rama, después de un rebase), usa `git push --force-with-lease`, que se niega si alguien ha subido algo que tú no has visto.
 
+> [!WARNING]
+> **Error típico:** copiar de Internet un `--force` porque «así funciona». Funciona porque borra lo que estorba, y lo que estorba es el trabajo de otra persona.
+
 ---
 
 ## 8. Resumen
@@ -321,3 +324,6 @@ En el curso usamos la fusión (`false`) hasta llegar a la unidad 7.
 
 > [!NOTE]
 > **En el curso de especialización.** [Metodología DevOps · UD04 · 3. Acceso: usuarios, perfiles y credenciales](https://lorenalresusta.github.io/Metodologia-DevOps/ud04-repositorios/ud04-teoria/#3-acceso-usuarios-perfiles-y-credenciales) organiza el acceso de un equipo entero: organizaciones, roles y claves de despliegue.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud05-remotos/ud05-juego/): quiz, parejas y caza de errores.

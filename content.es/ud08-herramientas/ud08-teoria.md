@@ -179,6 +179,9 @@ pasos:
     resaltar: [k5]
 {{< /animacion >}}
 
+> [!TIP]
+> **Escribe la prueba primero.** Antes de `bisect start`, decide en una frase cómo sabrás si un commit está bien o mal. Si dudas a mitad, una respuesta equivocada te lleva al commit que no es.
+
 ---
 
 ## 4. `git blame`: quién cambió esta línea
@@ -299,3 +302,6 @@ El resultado aparece en la PR como ✅ o ❌, y con una regla de protección (un
 
 > [!NOTE]
 > **En el curso de especialización.** [Integración continua · UD03 · 2. GitHub Actions a fondo](https://lorenalresusta.github.io/Integracion-Continua/ud03-pipelines/ud03-teoria/#2-github-actions-a-fondo) construye pipelines completos, y [UD05 · 5. Versiones, notas de versión y cierre de incidencias](https://lorenalresusta.github.io/Integracion-Continua/ud05-rama-estable/ud05-teoria/#5-versiones-notas-de-versión-y-cierre-de-incidencias) automatiza las etiquetas semánticas.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud08-herramientas/ud08-juego/): quiz, parejas y caza de errores.
