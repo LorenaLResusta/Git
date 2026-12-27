@@ -1,0 +1,47 @@
+quiz:
+- q: "¿Qué aspecto tiene la historia después de un rebase?"
+  o: ["Una línea recta", "Una bifurcación con commit de fusión", "Un solo commit", "Queda vacía"]
+  e: "Tus commits se vuelven a aplicar al final de la otra rama."
+  ref: "1-rebase-empezar-más-tarde"
+- q: "Resuelves un conflicto en mitad de un rebase y haces `git add`. ¿Qué sigue?"
+  o: ["`git rebase --continue`", "`git push`", "`git merge`", "`git stash`"]
+  e: "Git seguirá con el siguiente de tus commits."
+  ref: "1-rebase-empezar-más-tarde"
+- q: "Has rehecho tu rama, que ya estaba subida y solo usas tú. ¿Cómo la subes?"
+  o: ["`git push --force-with-lease`", "`git push --force`", "`git push --tags`", "`git pull --force`"]
+  e: "Se niega si alguien ha subido algo que no has visto."
+  ref: "2-la-regla-de-oro"
+- q: "¿En qué orden muestra los commits `git rebase -i`?"
+  o: ["Del más antiguo al más nuevo", "Del más nuevo al más antiguo", "Por autor", "Por tamaño"]
+  e: "Es al revés que `git log`, y despista mucho."
+  ref: "3-rebase-interactivo-limpiar-antes-de-compartir"
+- q: "Un arreglo está en la rama de Pere y lo necesitas ya en `main`, solo ese commit. ¿Qué usas?"
+  o: ["`git cherry-pick`", "`git merge`", "`git rebase`", "`git reflog`"]
+  e: "Copia un commit concreto a la rama actual."
+  ref: "4-cherry-pick-copiar-un-commit"
+- q: "¿Qué hace `git stash -u` que no hace `git stash`?"
+  o: ["Guarda también los ficheros nuevos", "Sube el cajón a GitHub", "Borra el cajón", "Crea una rama"]
+  e: "Sin `-u`, los ficheros sin seguimiento se quedan donde están."
+  ref: "5-stash-el-cajón"
+- q: "¿Qué NO puede recuperar el reflog?"
+  o: ["Cambios que nunca estuvieron en un commit", "Una rama borrada ayer con `-D`", "Un `reset --hard` de hace una hora", "Un rebase que salió mal"]
+  e: "Por eso conviene hacer commits a menudo."
+  ref: "6-reflog-la-red-de-seguridad"
+parejas:
+- ["`reword`", "Cambia solo el mensaje del commit"]
+- ["`squash`", "Une al anterior y combina los mensajes"]
+- ["`drop`", "Quita el commit"]
+- ["`git stash pop`", "Recupera lo guardado y lo quita del cajón"]
+- ["`git reflog`", "Registro local de los movimientos de HEAD"]
+- ["`git rebase --abort`", "Vuelve a como estabas antes de empezar"]
+caza:
+  titulo: "Consejos sobre reescribir la historia, con tres errores"
+  lineas:
+  - ["1. Antes de abrir una PR, limpia tu rama con git rebase -i."]
+  - ["2. Un rebase conserva el hash de tus commits.", "Crea commits nuevos, con otro hash, porque cambia su padre."]
+  - ["3. fixup une un commit al anterior y descarta su mensaje."]
+  - ["4. Rebasa main cuando quieras, aunque la use todo el equipo.", "No reescribas commits que otros ya tienen. Es la regla de oro."]
+  - ["5. Si el rebase se complica, git rebase --abort."]
+  - ["6. El stash es para ratos cortos, no para días."]
+  - ["7. Para recuperar una rama borrada, mira git reflog."]
+  - ["8. El reflog se sube a GitHub, así que sirve de copia.", "Es local: ni se sube ni se clona. Además, caduca."]

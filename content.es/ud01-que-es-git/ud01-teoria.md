@@ -156,6 +156,9 @@ git config --list --show-origin      # todo, y de qué fichero viene
 git config user.email                # el valor que se usará aquí
 ```
 
+> [!TIP]
+> **Comprueba quién eres antes de empezar.** En un ordenador compartido, `git config user.name` puede dar el nombre de otra persona. Mirarlo cuesta dos segundos; corregir los autores después, mucho más.
+
 ---
 
 ## 6. Tu primer repositorio
@@ -260,3 +263,6 @@ El libro **Pro Git**, gratuito y traducido al castellano, está en <https://git-
 
 > [!NOTE]
 > **En el curso de especialización.** [Metodología DevOps · UD04 · 2. Git y los flujos de ramas](https://lorenalresusta.github.io/Metodologia-DevOps/ud04-repositorios/ud04-teoria/#2-git-y-los-flujos-de-ramas) parte de aquí y elige un servicio de repositorios para todo un equipo.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud01-que-es-git/ud01-juego/): quiz, parejas y caza de errores.

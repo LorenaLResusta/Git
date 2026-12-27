@@ -195,6 +195,9 @@ c71d0e5 Añade la ruta de Bèrnia
 > [!TIP]
 > **Commits de arreglo automáticos.** Si sabes que un cambio corrige un commit anterior, guárdalo con `git commit --fixup=e4c1a07`. Después, `git rebase -i --autosquash main` coloca y marca solo los `fixup`.
 
+> [!TIP]
+> **Deja un salvavidas.** Antes de un rebase que te dé respeto, crea una rama con `git branch copia`. Si sale mal, tu trabajo sigue ahí con nombre propio.
+
 ---
 
 ## 4. `cherry-pick`: copiar un commit
@@ -318,3 +321,6 @@ git branch rescate 8e1f2a4        # crea una rama y lo miras con calma
 
 > [!NOTE]
 > **En el curso de especialización.** [Integración continua · UD05 · 2. Estrategias de fusión en la rama estable](https://lorenalresusta.github.io/Integracion-Continua/ud05-rama-estable/ud05-teoria/#2-estrategias-de-fusión-en-la-rama-estable) compara *merge*, *squash* y *rebase* cuando un equipo entero fusiona en la misma rama.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud07-reescribir/ud07-juego/): quiz, parejas y caza de errores.

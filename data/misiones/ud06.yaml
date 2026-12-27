@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Qué debe cumplir siempre `main` en GitHub Flow?"
+  o: ["Que funciona y se puede publicar", "Que tiene un solo commit", "Que solo la usa una persona", "Que está vacía"]
+  e: "Por eso todo entra por una rama y una revisión."
+  ref: "1-github-flow"
+- q: "¿Qué conviene escribir en una incidencia sobre un error?"
+  o: ["Qué pasa, cómo reproducirlo y qué debería pasar", "Solo «no funciona»", "Quién tuvo la culpa", "El código completo"]
+  e: "Sin los pasos, quien lo arregla tiene que adivinar."
+  ref: "2-incidencias-qué-hay-que-hacer"
+- q: "Quieres opinión sobre un trabajo a medias. ¿Cómo abres la PR?"
+  o: ["Como borrador («Draft»)", "Con `git push --force`", "Directamente en `main`", "No se puede"]
+  e: "Mientras sea un borrador, no se puede fusionar."
+  ref: "3-la-pull-request"
+- q: "Al revisar encuentras un fallo que hay que corregir antes de fusionar. ¿Qué opción eliges?"
+  o: ["«Request changes»", "«Approve»", "«Comment»", "«Delete branch»"]
+  e: "«Comment» opina, pero ni aprueba ni bloquea."
+  ref: "4-revisar-código"
+- q: "¿Qué se pierde con «Squash and merge»?"
+  o: ["Los commits intermedios de la rama", "Los cambios", "La rama `main`", "La descripción de la PR"]
+  e: "A cambio, `main` queda con un commit por PR."
+  ref: "5-fusionar-la-pr"
+- q: "¿Qué regla evita que alguien suba directamente a `main`?"
+  o: ["Exigir una pull request antes de fusionar", "Poner un README", "Usar etiquetas", "Crear un fork"]
+  e: "Se configura en las reglas del repositorio."
+  ref: "6-proteger-main"
+- q: "Trabajas con un fork. ¿Qué suele ser `upstream`?"
+  o: ["El repositorio original", "Tu copia en GitHub", "Tu portátil", "Una rama nueva"]
+  e: "Lo usas para traer las novedades del proyecto."
+  ref: "7-forks-contribuir-sin-permiso-de-escritura"
+parejas:
+- ["`Closes #12`", "Cierra la incidencia al fusionar"]
+- ["`nit:`", "Comentario menor, cuestión de gustos"]
+- ["`CODEOWNERS`", "Asigna revisores según la carpeta"]
+- ["Fork", "Tu copia de un repositorio ajeno"]
+- ["«Rebase and merge»", "Línea recta con todos los commits"]
+- ["`git fetch --prune`", "Limpia referencias a ramas remotas borradas"]
+caza:
+  titulo: "Normas de un equipo que usa GitHub Flow, con tres errores"
+  lineas:
+  - ["1. Cada cambio se hace en una rama nueva creada desde main."]
+  - ["2. Las ramas duran semanas, hasta juntar muchos cambios.", "Mejor horas o pocos días. Las ramas largas dan más conflictos y cuesta revisarlas."]
+  - ["3. La PR explica qué cambia y cómo probarlo."]
+  - ["4. Si piden cambios, se cierra la PR y se abre otra.", "La PR sigue a la rama. Basta con hacer más commits y subirlos."]
+  - ["5. Hace falta la aprobación de otra persona."]
+  - ["6. Las comprobaciones automáticas deben estar en verde."]
+  - ["7. Si hay conflicto, se resuelve en la rama de la PR."]
+  - ["8. En caso de prisa, se sube directamente a main.", "Es justo cuando más errores se cuelan. La regla debe valer siempre."]
+  - ["9. Al fusionar, se borra la rama."]

@@ -1,0 +1,47 @@
+quiz:
+- q: "Laia y Pere editan la misma web y se envían copias por correo. ¿Qué les falta, además de saber cuál es la buena?"
+  o: ["Saber quién cambió qué y por qué", "Más espacio en el correo", "Un editor más moderno", "Nombres de fichero más largos"]
+  e: "Un control de versiones guarda autor, fecha y motivo de cada cambio."
+  ref: "1-el-problema-trabajo_final_v3_ahora_sizip"
+- q: "El servidor de un equipo que usa Git se quema. ¿Qué pasa con la historia?"
+  o: ["Se recupera desde el clon completo de cualquier compañero", "Se pierde entera", "Solo queda el último commit", "Hay que pedirla a Git"]
+  e: "En un sistema distribuido cada clon lleva la historia completa."
+  ref: "2-centralizado-frente-a-distribuido"
+- q: "Haces un commit y un fichero de 2 MB no ha cambiado. ¿Qué guarda Git?"
+  o: ["Una referencia a la copia que ya tenía", "Otra copia de 2 MB", "Nada, el fichero sale del proyecto", "Solo su nombre"]
+  e: "Cada commit es una foto completa, pero lo que no cambia se reutiliza."
+  ref: "3-qué-guarda-git-fotos-no-diferencias"
+- q: "¿Hacia dónde apunta cada commit?"
+  o: ["Hacia su padre, el commit anterior", "Hacia sus hijos", "Hacia el servidor", "Hacia el fichero más nuevo"]
+  e: "Por eso las flechas de los dibujos van hacia atrás."
+  ref: "3-qué-guarda-git-fotos-no-diferencias"
+- q: "¿Qué puedes hacer con Git sin tener cuenta en GitHub?"
+  o: ["Commits, ramas y fusiones", "Pull requests", "Incidencias", "Publicar con Pages"]
+  e: "Git es el programa. Lo demás son funciones que añade el servicio web."
+  ref: "4-git-no-es-github"
+- q: "Tienes un correo en `--global` y otro en el `.git/config` del proyecto. ¿Cuál se usa en ese proyecto?"
+  o: ["El del proyecto", "El global", "Los dos", "Ninguno, da error"]
+  e: "Gana siempre el nivel más concreto."
+  ref: "5-configurar-git"
+- q: "¿Qué orden te dice en qué rama estás y qué ha cambiado?"
+  o: ["`git status`", "`git init`", "`git help`", "`git config`"]
+  e: "Es la orden que más vas a usar."
+  ref: "6-tu-primer-repositorio"
+parejas:
+- ["Repositorio", "Carpeta cuya historia guarda Git"]
+- ["Hash", "Huella que identifica un commit"]
+- ["`HEAD`", "Indica dónde estás ahora"]
+- ["`git init`", "Convierte una carpeta en repositorio"]
+- ["GitHub", "Servicio web que aloja repositorios"]
+- ["`~/.gitconfig`", "Tus preferencias para todos tus proyectos"]
+caza:
+  titulo: "Apuntes de la primera clase de Git, con tres errores"
+  lineas:
+  - ["1. Git es un sistema de control de versiones distribuido."]
+  - ["2. Para hacer un commit hace falta conexión a Internet.", "El commit se guarda en tu equipo. La red solo hace falta para sincronizarte con un remoto."]
+  - ["3. Un commit guarda autor, fecha, mensaje y padre."]
+  - ["4. Git y GitHub son dos nombres del mismo programa.", "Git es el programa y GitHub, un servicio web que aloja repositorios."]
+  - ["5. git init crea la carpeta .git."]
+  - ["6. Si la carpeta .git ocupa mucho, se borra y no pasa nada.", "Dentro está toda la historia. Si la borras, la pierdes."]
+  - ["7. git commit -h muestra un resumen de opciones."]
+  - ["8. La configuración --local solo afecta a un repositorio."]

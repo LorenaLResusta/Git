@@ -171,6 +171,9 @@ index 2ec5be5..8a1d3f0 100644
 > [!NOTE]
 > Si preparas un fichero y `git diff` no muestra nada, no te asustes: el cambio ya está en la caja. Míralo con `git diff --staged`.
 
+> [!TIP]
+> **Lee tu propio diff.** Antes de cada commit, `git diff --staged`. Es el momento en que aparecen el `console.log` olvidado y la línea que no querías cambiar.
+
 ---
 
 ## 5. Borrar, renombrar y mover
@@ -308,3 +311,6 @@ En la unidad 9 verás los **commits convencionales** (`feat:`, `fix:`…), que u
 
 > [!NOTE]
 > **En el curso de especialización.** [Integración continua · UD05 · 1. Commits convencionales](https://lorenalresusta.github.io/Integracion-Continua/ud05-rama-estable/ud05-teoria/#1-commits-convencionales) convierte los mensajes de commit en versiones y notas de versión automáticas.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud02-primeros-commits/ud02-juego/): quiz, parejas y caza de errores.
