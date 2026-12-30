@@ -46,6 +46,8 @@ Casi todo el software numera sus versiones como **MAYOR.MENOR.PARCHE** ([semver.
 | **MENOR** `1.0.1 → 1.1.0` | Algo nuevo, compatible con lo anterior | Añadir cinco rutas y un buscador |
 | **MAYOR** `1.1.0 → 2.0.0` | Cambios **incompatibles** | Cambiar todas las URL de las rutas (los enlaces antiguos dejan de funcionar) |
 
+{{< ilustra id="ud08-semver" alt="La versión 2.4.1 por partes. 2 es la mayor: sube si algo deja de ser compatible. 4 es la menor: sube si se añade algo. 1 es el parche: sube si solo se arreglan fallos." pie="Qué número sube según el cambio." >}}
+
 Las versiones `0.x.y` indican que el proyecto aún no es estable y cualquier cosa puede cambiar.
 
 ### *Releases* de GitHub

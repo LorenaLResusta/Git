@@ -30,6 +30,8 @@ rutes/
 └── index_FINAL_2_corregido_pere.html
 ```
 
+{{< ilustra id="ud01-versiones" alt="Sin Git, una carpeta con cinco copias del trabajo con nombres como final y final de verdad, sin saber qué cambia entre ellas. Con Git, una sola carpeta y una historia ordenada con fecha, autor y motivo." pie="Las mismas versiones: un montón de copias o una historia ordenada." >}}
+
 Tres personas trabajan en la misma web y se pasan los ficheros por correo o por un USB. Al cabo de una semana nadie sabe:
 
 - **cuál es la versión buena**,
@@ -128,6 +130,8 @@ Las flechas van **hacia atrás**: cada commit sabe quién es su padre, pero no q
 | Funciona sin Internet | Sí | No |
 | Quién lo hace | Proyecto libre (creado por Linus Torvalds en 2005) | Empresas (GitHub es de Microsoft) o software libre que instalas tú (Gitea, GitLab CE) |
 | Qué añade | Versiones, ramas, fusiones | Un lugar común para compartir, *pull requests*, incidencias, revisiones, automatización (Actions), web gratis (Pages) |
+
+{{< ilustra id="ud01-git-github" alt="Git es el programa que está en tu ordenador y guarda la historia. GitHub es una web que aloja copias de repositorios Git y añade incidencias y pull requests. Git funciona sin conexión y sin GitHub." pie="Git trabaja en tu equipo; GitHub es un sitio donde dejar una copia y colaborar." >}}
 
 Puedes usar Git toda la vida sin GitHub. Pero para trabajar en equipo necesitas un repositorio que todos puedan alcanzar, y ahí entran estos servicios. En las unidades 1 a 4 trabajarás solo en tu equipo; en la 5 subirás tu repositorio a GitHub.
 

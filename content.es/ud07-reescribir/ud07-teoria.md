@@ -116,6 +116,8 @@ pasos:
 > [!CAUTION]
 > **No reescribas commits que otras personas ya tienen.** Rebase, `--amend` y `reset` crean commits nuevos y abandonan los viejos. Si los viejos ya estaban en GitHub y un compañero trabajó sobre ellos, su historia y la tuya dejarán de encajar, y arreglarlo es muy pesado.
 
+{{< ilustra id="ud07-regla-oro" alt="Tu rama, que solo tienes tú, se puede reescribir. La rama compartida, que tiene todo el equipo, no: los demás se quedarían con una historia distinta." pie="Reescribe lo que solo tienes tú; nunca lo que ya han descargado otros." >}}
+
 En la práctica:
 
 | Puedes reescribir | No reescribas |
@@ -143,6 +145,8 @@ e4c1a07 Añade la ruta de Bèrnia
 5a7e1c0 wip
 1d0c9f4 Añade la foto de Bèrnia
 ```
+
+{{< ilustra id="ud07-squash" alt="Cuatro commits desordenados: añade ruta, corrige errata, otra errata y ahora sí. Con squash se juntan en un único commit con un buen mensaje." pie="Cuatro intentos se convierten en un commit que se entiende." >}}
 
 Con `git rebase -i` puedes reordenarlos, unirlos, cambiar mensajes o quitar alguno:
 
@@ -230,6 +234,8 @@ git switch main
 git switch ruta-bernia
 git stash pop
 ```
+
+{{< ilustra id="ud07-stash" alt="Estás a medias y hay que cambiar de rama. git stash guarda los cambios en un cajón y deja la carpeta limpia. Al volver, git stash pop los saca y sigues donde estabas." pie="El cajón guarda lo que está a medias mientras atiendes otra cosa." >}}
 
 ```text
 Saved working directory and index state On ruta-bernia: Bèrnia a medias

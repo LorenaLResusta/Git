@@ -64,6 +64,8 @@ GitHub te ofrece dos tipos de URL:
 
 En el curso usaremos **SSH**: es lo que encontrarás en servidores y en los cursos de especialización.
 
+{{< ilustra id="ud05-ssh" alt="Un par de claves SSH. La privada se queda en tu equipo y no sale nunca. La pública se copia en GitHub. Al conectar, GitHub lanza un reto que solo puede resolver quien tiene la privada." pie="La pública se reparte; la privada no sale de tu equipo." >}}
+
 > [!NOTE]
 > Desde 2021 GitHub **no acepta contraseñas** para Git por HTTPS. Si usas HTTPS, necesitas un *personal access token* o el gestor de credenciales que trae Git for Windows y GitHub CLI (`gh auth login`).
 
@@ -177,6 +179,8 @@ Your branch is ahead of 'origin/main' by 2 commits.
 | `git fetch` | Descarga los commits nuevos del remoto y actualiza `origin/*` | No |
 | `git pull` | `fetch` + fusiona `origin/main` en tu `main` | Sí |
 | `git push` | Sube tus commits y mueve la rama del remoto | No (los tuyos) |
+
+{{< ilustra id="ud05-fetch-pull" alt="fetch trae los commits del remoto a origin/main sin tocar tus ficheros. pull hace fetch y además los junta con tu rama. push envía tus commits al remoto." pie="fetch solo mira; pull mira y mezcla; push envía." >}}
 
 ```bash
 git fetch

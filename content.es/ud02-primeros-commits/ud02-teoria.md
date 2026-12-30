@@ -145,6 +145,8 @@ echo "Web de rutas de senderismo por la Marina Alta." >> README.md
 git diff
 ```
 
+{{< ilustra id="ud02-diff" alt="Las tres zonas y qué compara cada orden. git diff compara tu carpeta con lo preparado. git diff --staged compara lo preparado con el último commit. git diff HEAD compara tu carpeta con el último commit." pie="Cada orden compara dos zonas distintas." >}}
+
 ```diff
 diff --git a/README.md b/README.md
 index 2ec5be5..8a1d3f0 100644
@@ -272,6 +274,8 @@ Reglas sencillas que sigue casi todo el mundo:
 3. **Un cambio lógico por commit.** Si el título necesita una «y», quizá son dos commits.
 
 En la unidad 9 verás los **commits convencionales** (`feat:`, `fix:`…), que usan muchos equipos para generar versiones automáticamente.
+
+{{< ilustra id="ud02-mensaje" alt="Un mal mensaje dice cambios. Uno bueno dice qué hace el commit en una línea corta: Añade el mapa de la ruta del Montgó, y debajo, tras una línea en blanco, por qué." pie="Dentro de seis meses, ¿cuál te servirá para encontrar un cambio?" >}}
 
 ---
 
