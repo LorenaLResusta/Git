@@ -47,6 +47,8 @@ Fusión rápida: `main` no tenía commits nuevos, así que Git solo movió la et
 2. Vuelve a `main` y, **en otro fichero** (por ejemplo `css/estils.css`), cambia el color de fondo. Haz commit.
 3. Fusiona `ruta-cavall-verd` en `main` y mira el dibujo con `git log --oneline --graph`.
 
+{{< ilustra id="ud04-p-tres-vias" alt="Forma de la historia que se busca: main y la rama avanzan por separado desde un commit común y se juntan en un commit de fusión con dos padres." pie="La forma que debe tener tu historia al terminar. Compárala con git log --graph." >}}
+
 {{% details "Solución" %}}
 ```bash
 git switch -c ruta-cavall-verd

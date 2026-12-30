@@ -249,6 +249,8 @@ Git junta los cambios solo cuando tocan **ficheros distintos** o **líneas disti
 git merge ruta-montgo
 ```
 
+{{< ilustra id="ud04-conflicto" alt="Dos ramas cambian la misma línea: una pone altura 753 metros y otra 752. Git no sabe cuál es la buena y deja las dos entre marcas para que decida una persona." pie="Git junta solo los cambios que no se pisan. Si tocan la misma línea, decides tú." >}}
+
 ```text
 Auto-merging index.html
 CONFLICT (content): Merge conflict in index.html

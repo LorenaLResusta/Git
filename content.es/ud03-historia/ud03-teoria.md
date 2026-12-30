@@ -92,6 +92,8 @@ git show HEAD~1:index.html          # solo mirar un fichero antiguo
 git restore --source=HEAD~1 index.html   # traer esa versión al directorio de trabajo
 ```
 
+{{< ilustra id="ud03-head" alt="Normalmente HEAD apunta a la rama main y main al último commit. Al viajar a un commit antiguo, HEAD apunta directamente a ese commit y la rama se queda donde estaba. git switch main devuelve HEAD a la rama." pie="Viajar no borra nada: se mueve HEAD y main se queda en su sitio." >}}
+
 ```bash
 git switch --detach HEAD~2          # todo el proyecto como estaba
 ```

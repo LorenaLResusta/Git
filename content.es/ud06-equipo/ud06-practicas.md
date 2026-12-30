@@ -129,6 +129,8 @@ La PR se actualiza, desaparece el aviso de conflicto y se puede fusionar. GitHub
 
 Cada persona del grupo hace un **fork** del repositorio de **otro grupo**, añade una ruta de su comarca y abre una PR hacia el repositorio original. El otro grupo la revisa y la fusiona. Después, la persona sincroniza su fork con el original usando el remoto `upstream`.
 
+{{< ilustra id="ud06-p-fork" alt="Recorrido de una contribución con fork: el repositorio original, tu copia en GitHub, tu clon en el equipo y la pull request de vuelta al original." pie="Los tres repositorios del ejercicio y qué orden une cada par." >}}
+
 {{% details "Solución" %}}
 ```bash
 # GitHub: Fork en el repositorio del otro grupo
